@@ -30,4 +30,25 @@ Bluetooth Low Energy data transfer allows for writing data "withResponse" and wi
 <b>void tpSetBackBuffer(uint8_t *pBuffer, int iWidth, int iHeight)</b><br>
 To generate and print graphics, it's necessary to define an area of RAM to hold onto the image before sending it to the printer. Since the printer uses 1 bit per pixel, the amount of memory isn't very large. 57mm printers have a maximum width of 384 pixels and for 80mm printers, it's 576 pixels. This translates into 48 and 72 bytes respectively. To work on a square image of 384x384 pixels requires 48x384 = 18432 bytes of RAM. Use this function to pass a buffer <b>you allocate</b> to facilitate printing graphics. Since you provide the pointer, you can allocate this buffer statically or dyanmically. This isn't necessary to know to use this library, but if you want direct access to the pixels, they are laid out internally in a horizontal orientation with the MSB (0x80) on the left. For example, if pixels (0,0),(1,0) and (4,0) (3 pixels on scanline 0) are set, the byte value at offset 0 will be 0xc8.<br>
 <br>
+<b>void tpSetFont(int iFont, int iUnderline, int iDoubleWide, int iDoubleTall, int iEmphasized)</b><br>
+For printers which support ASCII text printing, this allows you to set the text size and attributes. iFont can be one of FONT_12x24 or FONT_9x17.<br>
+<br>
+<b>void tpFeed(int iLines)</b><br>
+Feed the paper forward 1-255 scan lines (a single pixel line of graphics). A normal line feed defaults to 1/6" which is about 28 pixels.<br>
+<br>
+<b>int tpGetWidth(void)</b><br>
+Returns the currently connected printer's max width in pixels. If a printer is not connected, it returns 0. The supported values so far are 384 (for 57mm printers) and 576 (for 80mm printers).<br>
+<br>
+<b>int tpPrint(char *pString)</b><br>
+Passes a zero terminated C-string to a connected printer that supports ASCII printing. If the string does not exceed 1 line length and does not contain a carriage return, it will sit in the printer's internal buffer until the printer needs to move to the next line. Because the printer prints a scanline of pixels at a time, it can't print a partial line and will wait until the line finishes.<br>
+<br>
+<b>int tpPrintLine(char *pString)</b><br>
+The same as tpPrint(), but adds a carriage return to force the line to print and advance to the next line.<br>
+<br>
+<b>int tpPrintCustomText(GFXfont *pFont, int x, char *szMsg)</b><br>
+This function prints a single line of text (C-string) using a custom font in Adafruit_GFX format and advances the line. The x value is the starting pixel column. Any pixels which go beyond the right edge (max printing width) will be truncated.<br>
+<br>
+<b>void tpGetStringBox(GFXfont *pFont, char *szMsg, int *width, int *top, int *bottom)</b><br>
+Gets the bounding rectangle of a C-string printed in the given font. Use this with the tpPrintCustomText() function to know how large your string is. The top and bottom values can be (and usually are) negative numbers since this refers to the space above the 'baseline' of the character.<br>
+<br>
 
