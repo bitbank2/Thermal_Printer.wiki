@@ -51,4 +51,24 @@ This function prints a single line of text (C-string) using a custom font in Ada
 <b>void tpGetStringBox(GFXfont *pFont, char *szMsg, int *width, int *top, int *bottom)</b><br>
 Gets the bounding rectangle of a C-string printed in the given font. Use this with the tpPrintCustomText() function to know how large your string is. The top and bottom values can be (and usually are) negative numbers since this refers to the space above the 'baseline' of the character.<br>
 <br>
+<b>int tpDrawCustomText(GFXfont *pFont, int x, int y, char *szMsg)</b><br>
+Like the tpPrintCustomText() function, this draws the text with the given font into a graphics buffer previously specified by tpSetBackBuffer(). The x,y coordinate is the starting point of the text baseline; remember that the text is drawn mostly above the baseline. For example, telling it to draw at 0,0 will result in nearly nothing visible since most of the text will lie above 0.<br>
+<br>
+<b>int tpDrawText(int x, int y, char *pString, int iFontSize, int bInvert)</b><br>
+Draws text with one of the built-in fonts into the graphics buffer starting at the given x,y coordinate. For this text, the x,y represents the upper left corner of the bounding box of the fixed sized characters. The font can be specified as FONT_SMALL (8x8) or FONT_LARGE (16x24).<br>
+<br>
+<b>int tpLoadBMP(uint8_t *pBMP, int bInvert, int iXOffset, int iYOffset)</b><br>
+Loads a Windows format BMP (1-bit per pixel) at the given x,y coordinates. The pointer passed should point to the start of the BMP file data (the BMPHEADER). The invert flag allows you to invert black/white pixels.<br>
+<br>
+<b>void tpFill(unsigned char ucData)</b><br>
+Fill the graphics buffer with the given byte pattern. Normally you would use this to set all of the bytes to white (0x00).<br>
+<br>
+<b>int tpSetPixel(int x, int y, uint8_t ucColor)</b><br>
+Set (color 1) or clear (color 0) a single pixel of the graphics buffer.<br>
+<br>
+<b>void tpDrawLine(int x1, int y1, int x2, int y2, uint8_t ucColor)</b><br>
+Draw a straight line in the graphics buffer of the given color (1 = black, 0 = white).<br>
+<br>
+<b>void tpPrintBuffer(void)</b><br>
+Send the current graphics buffer to the currently connected printer. This will print the entire graphics buffer in a single pass.<br>
 
