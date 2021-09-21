@@ -33,6 +33,32 @@ To generate and print graphics, it's necessary to define an area of RAM to hold 
 <b>void tpSetFont(int iFont, int iUnderline, int iDoubleWide, int iDoubleTall, int iEmphasized)</b><br>
 For printers which support ASCII text printing, this allows you to set the text size and attributes. iFont can be one of FONT_12x24 or FONT_9x17.<br>
 <br>
+<b>void tpQRCode(char *string)</b><br>
+Print a 2D (QR) code from the given zero-terminated ASCII string. Not all printers support barcode printing. The text alignment setting will affect the position the barcode is printed on the paper.<br>
+<br>
+<b>void tp1DBarcode(int iType, int iHeight, char *szData, int iTextPos)</b><br>
+Print a 1D barcode. Not all printers support barcode printing and even if supported, not all code types are supported on all printers. The human readable text encoded in the barcode can be printed above, below, both or not at all. Not all printers support all of these options. The iType specifies the barcode type. It can be one of:<br>
+  BARCODE_UPCA<br>
+  BARCODE_UPCE<br>
+  BARCODE_EAN13<br>
+  BARCODE_EAN8<br>
+  BARCODE_CODE39<br>
+  BARCODE_ITF<br>
+  BARCODE_CODABAR<br>
+  BARCODE_CODE93<br>
+  BARCODE_CODE128<br>
+  BARCODE_GS1_128<br>
+  BARCODE_GS1_DATABAR_OMNI<br>
+  BARCODE_GS1_DATABAR_TRUNCATED<br>
+  BARCODE_GS1_DATABAR_LIMITED<br>
+  BARCODE_GS1_DATABAR_EXPANDED<br>
+  BARCODE_CODE128_AUTO<br>
+<br>The height is the the number of pixels tall the barcode is printed. szData points to a zero-terminated ASCII string containing the barcode to print and finally iTextPos can be one of BARCODE_TEXT_NONE, BARCODE_TEXT_ABOVE, BARCODE_TEXT_BELOW, BARCODE_TEXT_BOTH. 
+<br>
+<br>
+<b>void tpAlign(uint8_t ucAlignment)</b><br>
+Set the text and barcode alignment. Valid values are ALIGN_LEFT, ALIGN_CENTER, and ALIGN_RIGHT. This is only supported on printers that support text and barcode mode (e.g. the cat printer does not).<br>
+<br>
 <b>void tpFeed(int iLines)</b><br>
 Feed the paper forward 1-255 scan lines (a single pixel line of graphics). A normal line feed defaults to 1/6" which is about 28 pixels.<br>
 <br>
