@@ -97,4 +97,5 @@ Draw a straight line in the graphics buffer of the given color (1 = black, 0 = w
 <br>
 <b>void tpPrintBuffer(void)</b><br>
 Send the current graphics buffer to the currently connected printer. This will print the entire graphics buffer in a single pass.<br>
-
+<b>void tpWriteRawData(uint8_t *pData, int iLen)</b><br>
+Send your own raw data directly to the connected printer. Useful for experimenting with unique functions on your particular device.<br>
